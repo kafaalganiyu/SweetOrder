@@ -312,7 +312,7 @@ body::before {
 .subscribe button { padding: 12px 20px; border-radius: var(--radius-pill); background: var(--berry); color: var(--cream); font-weight: 700; font-size: .85rem; }
 .wordmark {
   font-family: var(--display); color: var(--berry);
-  font-size: clamp(3rem, 16vw, 12rem); line-height: .85; text-align: center;
+  font-size: clamp(1.6rem, 6vw, 3.4rem); line-height: 1; opacity: .9; text-align: center;
   letter-spacing: .01em; padding: 10px 0 0; user-select: none;
 }
 .footer__bottom { border-top: 1px solid var(--line); padding: 22px 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; color: var(--cocoa-soft); font-size: .82rem; }
@@ -659,14 +659,23 @@ body::before {
 <script src="js/illustrations.js"></script>
 <script src="js/main.js"></script>
 <script>
-  document.getElementById('hero-cake').innerHTML = Illus.tiered(SWEET_COLORS.blush, SWEET_COLORS.cream, SWEET_COLORS.gold);
-  document.getElementById('feat-cake').innerHTML = Illus.round(SWEET_COLORS.berry, SWEET_COLORS.blush);
-  document.getElementById('s1').innerHTML = Illus.slice();
-  document.getElementById('s2').innerHTML = Illus.cupcake();
-  document.getElementById('s3').innerHTML = Illus.tart();
-  document.getElementById('cat1').insertAdjacentHTML('afterbegin', catBg(SWEET_COLORS.berry, SWEET_COLORS.berryDeep));
-  document.getElementById('cat2').insertAdjacentHTML('afterbegin', catBg(SWEET_COLORS.caramel, '#A8642E'));
-  document.getElementById('cat3').insertAdjacentHTML('afterbegin', catBg(SWEET_COLORS.berrySoft || '#C25A78', SWEET_COLORS.berry));
+  // hero + featured: framed real photos inside their coloured mat
+  const heroEl = document.getElementById('hero-cake'); heroEl.style.width = '88%';
+  heroEl.innerHTML = photoFramed('images/hero.jpg', 'Kue pernikahan pastel dengan hiasan mawar');
+  const featEl = document.getElementById('feat-cake'); featEl.style.width = '82%';
+  featEl.innerHTML = photoFramed('images/p1_redvelvet.jpg', 'Velvet Berry Dream — red velvet berry');
+
+  // steps: full-bleed photos
+  document.getElementById('s1').innerHTML = photo('images/p3_choco.jpg', 'Pilih atau buat custom');
+  document.getElementById('s2').innerHTML = photo('images/p8_tart.jpg', 'Tentukan jadwal');
+  document.getElementById('s3').innerHTML = photo('images/p2_vanilla.jpg', 'Terima & nikmati');
+
+  // category cards: photo + dark scrim behind the label
+  const setCat = (id, src, alt) =>
+    document.getElementById(id).insertAdjacentHTML('afterbegin', photo(src, alt) + '<div class="cat-scrim"></div>');
+  setCat('cat1', 'images/g_birthday.jpg', 'Kue ulang tahun');
+  setCat('cat2', 'images/p4_wedding.jpg', 'Kue pernikahan');
+  setCat('cat3', 'images/g_donutbox.jpg', 'Kue harian');
 
   // featured qty + add to cart
   let q = 1;

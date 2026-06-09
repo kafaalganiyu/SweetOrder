@@ -311,7 +311,7 @@ body::before {
 .subscribe button { padding: 12px 20px; border-radius: var(--radius-pill); background: var(--berry); color: var(--cream); font-weight: 700; font-size: .85rem; }
 .wordmark {
   font-family: var(--display); color: var(--berry);
-  font-size: clamp(3rem, 16vw, 12rem); line-height: .85; text-align: center;
+  font-size: clamp(1.6rem, 6vw, 3.4rem); line-height: 1; opacity: .9; text-align: center;
   letter-spacing: .01em; padding: 10px 0 0; user-select: none;
 }
 .footer__bottom { border-top: 1px solid var(--line); padding: 22px 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; color: var(--cocoa-soft); font-size: .82rem; }
@@ -578,25 +578,25 @@ body::before {
 <script src="js/main.js"></script>
 <script>
   const GAL = [
-    { cat:'ulang-tahun', title:'Rose Birthday', art:()=>Illus.round(SWEET_COLORS.berry, SWEET_COLORS.blush), bg:[SWEET_COLORS.blushSoft, SWEET_COLORS.blush] },
-    { cat:'pernikahan', title:'Almond Tier', art:()=>Illus.tiered(SWEET_COLORS.cream, SWEET_COLORS.berry, SWEET_COLORS.gold), bg:[SWEET_COLORS.blush, '#E6A9B6'] },
-    { cat:'harian', title:'Hazelnut Cup', art:()=>Illus.cupcake(SWEET_COLORS.berry, SWEET_COLORS.caramel), bg:[SWEET_COLORS.cream, SWEET_COLORS.blushSoft] },
-    { cat:'harian', title:'Berry Tart', art:()=>Illus.tart(SWEET_COLORS.berry), bg:[SWEET_COLORS.blushSoft, SWEET_COLORS.blush] },
-    { cat:'custom', title:'Floral Pastel', art:()=>Illus.tiered(SWEET_COLORS.blush, SWEET_COLORS.berrySoft||'#C25A78', SWEET_COLORS.gold), bg:[SWEET_COLORS.cream, SWEET_COLORS.blush] },
-    { cat:'harian', title:'Lemon Donut', art:()=>Illus.donut(SWEET_COLORS.gold), bg:[SWEET_COLORS.blushSoft, SWEET_COLORS.cream] },
-    { cat:'ulang-tahun', title:'Caramel Round', art:()=>Illus.round(SWEET_COLORS.caramel, SWEET_COLORS.cream), bg:[SWEET_COLORS.blush, SWEET_COLORS.blushSoft] },
-    { cat:'custom', title:'Choco Bertingkat', art:()=>Illus.tiered(SWEET_COLORS.choco, SWEET_COLORS.caramel, SWEET_COLORS.gold), bg:[SWEET_COLORS.cream, SWEET_COLORS.blush] },
-    { cat:'harian', title:'Matcha Slice', art:()=>Illus.slice(SWEET_COLORS.mint, SWEET_COLORS.berry), bg:[SWEET_COLORS.blushSoft, '#CFE2D6'] },
-    { cat:'pernikahan', title:'Ivory Elegance', art:()=>Illus.round(SWEET_COLORS.ivory, SWEET_COLORS.blush), bg:[SWEET_COLORS.blush, SWEET_COLORS.cream] },
+    { cat:'ulang-tahun', title:'Rose Birthday',     img:'images/g_birthday.jpg' },
+    { cat:'pernikahan',  title:'Garden Tier',        img:'images/p4_wedding.jpg' },
+    { cat:'harian',      title:'Red Velvet Cup',     img:'images/p6_cupcake.jpg' },
+    { cat:'harian',      title:'Berry Garden Tart',  img:'images/p8_tart.jpg' },
+    { cat:'custom',      title:'Floral Pastel',      img:'images/hero.jpg' },
+    { cat:'harian',      title:'Pink Glaze Donut',   img:'images/g_donutbox.jpg' },
+    { cat:'ulang-tahun', title:'Caramel Drip',       img:'images/p12_caramel.jpg' },
+    { cat:'custom',      title:'Choco Celebration',  img:'images/p3_choco.jpg' },
+    { cat:'harian',      title:'Matcha Slice',       img:'images/p5_matcha.jpg' },
+    { cat:'pernikahan',  title:'Ivory Rose',         img:'images/p9_white.jpg' },
+    { cat:'harian',      title:'Lemon Sunshine',     img:'images/p10_lemon.jpg' },
+    { cat:'ulang-tahun', title:'Pink Velvet Cup',    img:'images/p11_pinkcup.jpg' },
   ];
   const gallery = document.getElementById('gallery');
   function renderGal(filter='all') {
     const list = GAL.filter(g => filter==='all' || g.cat===filter);
     gallery.innerHTML = list.map(g => `
       <div class="gallery-item">
-        <div style="background:linear-gradient(160deg,${g.bg[0]},${g.bg[1]});padding:34px;display:grid;place-items:center">
-          <div style="width:72%">${g.art()}</div>
-        </div>
+        <img src="${g.img}" alt="${g.title}" loading="lazy" style="width:100%;height:auto;display:block">
         <div class="gallery-item__cap">${g.title}</div>
       </div>`).join('');
   }

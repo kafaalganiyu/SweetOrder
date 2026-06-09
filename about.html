@@ -311,7 +311,7 @@ body::before {
 .subscribe button { padding: 12px 20px; border-radius: var(--radius-pill); background: var(--berry); color: var(--cream); font-weight: 700; font-size: .85rem; }
 .wordmark {
   font-family: var(--display); color: var(--berry);
-  font-size: clamp(3rem, 16vw, 12rem); line-height: .85; text-align: center;
+  font-size: clamp(1.6rem, 6vw, 3.4rem); line-height: 1; opacity: .9; text-align: center;
   letter-spacing: .01em; padding: 10px 0 0; user-select: none;
 }
 .footer__bottom { border-top: 1px solid var(--line); padding: 22px 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; color: var(--cocoa-soft); font-size: .82rem; }
@@ -649,6 +649,9 @@ body::before {
 
 <script src="js/illustrations.js"></script>
 <script src="js/main.js"></script>
-<script>document.getElementById('story-cake').innerHTML = Illus.tiered(SWEET_COLORS.blush, SWEET_COLORS.cream, SWEET_COLORS.gold);</script>
+<script>
+  const storyEl = document.getElementById('story-cake'); storyEl.style.width = '86%';
+  storyEl.innerHTML = photoFramed('images/p9_white.jpg', 'Kue buatan SweetOrder');
+</script>
 </body>
 </html>
